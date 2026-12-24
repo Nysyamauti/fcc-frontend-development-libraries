@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Reusable Navbar</title>
+
+    <!-- React, ReactDOM & Babel Standalone via CDN (Original fCC links) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.development.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.development.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.3/babel.min.js"></script>
+    
+    <!--
+      ORIGINAL FREECODECAMP SETUP (kept for reference):
+      In the fCC sandbox, index.jsx was loaded in <head> without `data-presets="react"`. 
+      Locally, this caused Babel to skip JSX transpilation for the external file.
+
+      <script
+        data-plugins="transform-modules-umd"
+        type="text/babel"
+        src="index.jsx"
+      ></script>
+    -->
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    
+    <!--
+      LOCAL ENVIRONMENT ADAPTATION:
+      1. Moved external component script to the end of <body> so #root exists first
+         and execution order is strictly sequential.
+      2. Added `data-presets="react"` so Babel transpiles JSX inside ./index.jsx.
+    -->
+    <script
+      type="text/babel"
+      data-presets="react"
+      data-plugins="transform-modules-umd"
+      src = "./index.jsx"
+    ></script>
+
+    <!-- Imports the UMD-transformed Navbar component and mounts it to #root -->
+    <script
+      type="text/babel"
+      data-presets="react"
+      data-plugins="transform-modules-umd"
+    >
+      import { Navbar } from "./index.jsx";
+      ReactDOM.createRoot(document.getElementById("root")).render(
+        <Navbar />
+      );
+    </script>
+  </body>
+</html>
